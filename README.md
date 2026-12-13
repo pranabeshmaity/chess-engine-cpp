@@ -32,7 +32,9 @@ setoption name SyzygyPath value /path/to/syzygy
 
 ## Neural network
 
-The default build uses the hand-crafted evaluation. The first network, trained on 1.3M positions, lost to it by about 190 Elo, which is expected at that data size. This trains a new one and keeps it only if it wins a gate match:
+The engine plays with an NNUE network trained on about 52 million positions from its own self-play games. In a 200-game gate match (5 s + 0.05 s) it beat the hand-crafted evaluation **+174 =21 -5, about +430 Elo** (95% range +369 to +519). Gains against an engine's own older version usually shrink against other engines, so this is not an absolute rating.
+
+To train the next network, with data from this NNUE engine:
 
 ```bash
 pip install numpy scipy "chess==1.11.2"
